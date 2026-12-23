@@ -1,5 +1,7 @@
+import { SignInForm } from "../components/SignInForm"
+
 export function SignInPage() {
     return (
-        <h1>SignIn</h1>
+        <SignInForm />
     )
 }

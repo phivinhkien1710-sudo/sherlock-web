@@ -1,32 +1,54 @@
+import styles from './SignInForm.module.css'
+
 export function SignInForm() {
-    return (
-        <form>
-            <h1>Sign in</h1>
-            <div>
-                <label htmlFor="email">Email</label>
-                <input type="email" id="email" autoComplete="username" />
-            </div>
+  return (
+    <form className={styles.card}>
+      <h1 className={styles.title}>Sign in</h1>
 
-            <div>
-                <label htmlFor="password">Password</label>
-                <input type="password" id="password" autoComplete="current-password" />
-            </div>
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="email">
+          Email
+        </label>
+        <input
+          className={styles.input}
+          id="email"
+          type="email"
+          autoComplete="username"
+        />
+      </div>
 
-            <div>
-                <input id="remember" type="checkbox" />
-                <label htmlFor="remember">Remember me</label>
-                <a href="#">Forgot password?</a>
-            </div>
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="password">
+          Password
+        </label>
+        <input
+          className={styles.input}
+          id="password"
+          type="password"
+          autoComplete="current-password"
+        />
+      </div>
 
-            <button type="submit">Sign in</button>
+      <div className={styles.row}>
+        <input className={styles.checkbox} id="remember" type="checkbox" />
+        <label htmlFor="remember">Remember me</label>
+        <a className={styles.forgot} href="#">
+          Forgot password?
+        </a>
+      </div>
 
-            <p>
-                Restricted system. Authorized use only. Your activity is auditable by your agency. <a href="#">Notice</a>
-            </p>
+      <button className={styles.button} type="submit">
+        Sign in
+      </button>
 
-            <p>
-                New to Sherlock? <a href="#">Request access</a>
-            </p>
-        </form>
-    )
+      <p className={styles.notice}>
+        Restricted system. Authorized use only. Your activity is auditable by
+        your agency. <a href="#">Notice</a>
+      </p>
+
+      <p className={styles.access}>
+        New to Sherlock? <a href="#">Request access</a>
+      </p>
+    </form>
+  )
 }

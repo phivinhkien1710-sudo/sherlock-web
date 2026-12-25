@@ -6,21 +6,13 @@
   justify-content: center;
   gap: 24px;
   padding: 48px 16px;
-  background: radial-gradient(
-    circle at 50% 40%,
-    var(--page-bg-glow),
-    var(--page-bg) 70%
-  );
+  background: var(--brand-gradient);
 }
 
 /* Placeholder until Rob sends the real orb file */
 .orb {
   width: 112px;
   height: 112px;
-  border-radius: 50%;
-  border: 6px solid var(--gold);
-  background: radial-gradient(circle at 40% 35%, #2a3f7a, var(--page-bg));
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
 .footer {

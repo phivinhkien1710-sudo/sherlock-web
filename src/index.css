@@ -21,6 +21,12 @@
   --danger: #b42318;
   --danger-bg: #fdecea;
   --gold: #c9a24a;
+  --text-light: #f3efe6;
+  --brand-gradient: radial-gradient(
+    circle at 50% 40%,
+    var(--page-bg-glow),
+    var(--page-bg) 70%
+  );
   --radius-card: 24px;
   --radius-field: 10px;
 

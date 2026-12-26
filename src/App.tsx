@@ -1,8 +1,8 @@
-import { Routes, Route } from "react-router"
-import { HomePage } from "./pages/HomePage"
-import { SignInPage } from "./pages/SignInPage"
-import { SplashPage } from "./pages/SplashPage"
-import { YardPage } from "./pages/YardPage"
+import { Routes, Route } from 'react-router'
+import { HomePage } from './pages/HomePage'
+import { SignInPage } from './pages/SignInPage'
+import { SplashPage } from './pages/SplashPage'
+import { YardPage } from './pages/YardPage'
 
 function App() {
   return (

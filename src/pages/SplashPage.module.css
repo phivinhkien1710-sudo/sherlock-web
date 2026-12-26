@@ -102,7 +102,7 @@
     animation: none;
   }
 
-   .rest {
+  .rest {
     animation: none;
     grid-template-columns: 1fr;
   }

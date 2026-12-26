@@ -33,7 +33,9 @@ export function SplashPage() {
   }, [navigate])
 
   return (
-    <main className={isLeaving ? `${styles.page} ${styles.leaving}` : styles.page}>
+    <main
+      className={isLeaving ? `${styles.page} ${styles.leaving}` : styles.page}
+    >
       <h1 className={styles.wordmark} aria-label="site">
         s
         <span className={styles.i}>
@@ -47,9 +49,12 @@ export function SplashPage() {
 
       <div className={styles.rule} />
 
-       <p className={styles.tagline}>
+      <p className={styles.tagline}>
         {TAGLINE.map((word) => (
-          <span key={word.rest} className={word.initial ? undefined : styles.muted}>
+          <span
+            key={word.rest}
+            className={word.initial ? undefined : styles.muted}
+          >
             <span className={styles.initial}>{word.initial}</span>
             <span className={styles.rest}>
               <span className={styles.restText}>{word.rest}</span>

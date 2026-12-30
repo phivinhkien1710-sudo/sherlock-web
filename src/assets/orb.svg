@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024"><defs>
+
+<path id="wEmb" fill-rule="evenodd" d="M30.07 2.45L27.08 3.33L24.20 4.40L21.70 5.57L19.32 6.92L17.08 8.47L15.00 10.19L13.28 11.90L11.70 13.74L10.14 15.94L8.79 18.28L7.64 20.75L6.70 23.33L5.97 25.99L5.42 28.74L5.04 31.82L4.85 34.96L4.85 38.43L5.04 42.23L5.44 46.33L6.83 55.45L9.07 66.29L11.99 77.92L15.36 89.42L15.96 91.19L112.00 110.40L112.00 136.40L22.69 109.77L23.21 111.11L27.88 121.82L32.91 132.03L38.27 141.73L44.08 151.16L50.19 160.04L56.75 168.58L63.58 176.50L66.87 179.95L70.05 183.06L75.60 187.88L78.39 189.97L81.02 191.72L83.73 193.29L86.26 194.54L88.84 195.60L91.47 196.45L94.14 197.09L96.84 197.49L99.56 197.65L102.00 197.58L104.44 197.33L107.13 196.81L109.78 196.08L112.39 195.12L115.95 193.46L119.64 191.30L123.19 188.81L127.05 185.68L130.97 182.10L134.94 178.08L139.15 173.44L143.39 168.41L147.44 163.23L151.50 157.67L155.38 151.98L159.23 145.91L162.74 139.98L166.21 133.69L169.49 127.29L172.59 120.80L175.73 113.68L178.76 106.18L181.57 98.59L184.16 90.92L186.61 82.90L186.92 81.78L88.00 62.00L88.00 36.00L190.84 66.67L190.84 66.66L192.54 58.76L193.71 52.29L194.55 46.41L195.03 41.13L195.18 36.48L194.99 32.18L194.45 27.98L193.56 24.19L192.39 20.82L191.37 18.59L190.32 16.69L189.14 14.88L187.83 13.17L186.40 11.56L184.85 10.06L183.19 8.67L181.20 7.26L179.33 6.13L177.13 5.00L172.72 3.26L167.50 1.89L161.78 0.98L153.54 0.33L142.20 0.05L60.28 0.03L50.70 0.17L43.87 0.47L38.01 1.00L33.14 1.76Z"></path>
+<linearGradient id="wGold" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#F6DC98"></stop><stop offset="0.35" stop-color="#D4A03C"></stop><stop offset="0.65" stop-color="#8A6218"></stop><stop offset="1" stop-color="#E6BE60"></stop></linearGradient>
+<linearGradient id="wGoldIn" x1="0.8" y1="1" x2="0.2" y2="0"><stop offset="0" stop-color="#F3D58A"></stop><stop offset="0.5" stop-color="#A87820"></stop><stop offset="1" stop-color="#5E4210"></stop></linearGradient>
+<radialGradient id="wBarrel" cx="0.5" cy="0.5" r="0.5"><stop offset="0.86" stop-color="#05070F"></stop><stop offset="1" stop-color="#262B38"></stop></radialGradient>
+<radialGradient id="wGlass" cx="0.42" cy="0.38" r="0.68"><stop offset="0" stop-color="#2E4890"></stop><stop offset="0.45" stop-color="#172A66"></stop><stop offset="0.8" stop-color="#0B1538"></stop><stop offset="1" stop-color="#05091C"></stop></radialGradient>
+<radialGradient id="wIris" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#0A1230"></stop><stop offset="0.75" stop-color="#040714"></stop><stop offset="1" stop-color="#1B2A5E"></stop></radialGradient>
+<radialGradient id="wHot" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"></stop><stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0.55"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+<filter id="wSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"></feGaussianBlur></filter>
+<clipPath id="wClip"><circle cx="512" cy="512" r="352"></circle></clipPath>
+<symbol id="ap" viewBox="0 0 1024 1024">
+<circle cx="512" cy="512" r="500" fill="url(#wGold)"></circle>
+<circle cx="512" cy="512" r="452" fill="url(#wGoldIn)"></circle>
+<circle cx="512" cy="512" r="432" fill="url(#wBarrel)"></circle>
+<circle cx="512" cy="512" r="392" fill="url(#wGlass)"></circle>
+<circle cx="512" cy="512" r="300" fill="#040714"></circle>
+<g stroke="#2A3660" stroke-width="4"><path d="M512 212 L512 812"></path><path d="M252 362 L772 662"></path><path d="M252 662 L772 362"></path></g>
+<circle cx="512" cy="512" r="240" fill="url(#wIris)"></circle>
+<use href="#wEmb" transform="translate(344 344) scale(1.68)" fill="#D4A03C"></use>
+<g clip-path="url(#wClip)"><path d="M232 480 A290 290 0 0 1 472 226" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="30" stroke-linecap="round" filter="url(#wSoft)"></path><ellipse cx="378" cy="372" rx="92" ry="62" transform="rotate(-38 378 372)" fill="url(#wHot)" filter="url(#wSoft)"></ellipse><ellipse cx="366" cy="358" rx="40" ry="24" transform="rotate(-38 366 358)" fill="#FFFFFF" fill-opacity="0.9" filter="url(#wSoft)"></ellipse></g>
+</symbol>
+
+
+</defs><use href="#ap" x="0" y="0" width="1024" height="1024"/></svg>

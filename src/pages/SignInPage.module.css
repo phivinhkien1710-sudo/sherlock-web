@@ -6,13 +6,29 @@
   justify-content: center;
   gap: 24px;
   padding: 48px 16px;
-  background: var(--brand-gradient);
+  background: var(--page-bg);
 }
 
-/* Placeholder until Rob sends the real orb file */
+/* The orb swings 24 degrees each way, a full swing every 3.6s */
 .orb {
-  width: 112px;
-  height: 112px;
+  width: 96px;
+  height: 96px;
+  animation: swing 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes swing {
+  from {
+    transform: rotate(-24deg);
+  }
+  to {
+    transform: rotate(24deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb {
+    animation: none;
+  }
 }
 
 .footer {

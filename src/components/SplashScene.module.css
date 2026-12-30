@@ -4,6 +4,7 @@
    3 shrinking bounces        1.0 – 2.0s
    tagline opens from center  2.2 – 3.1s
    S I T E turn gold          2.8 – 3.3s
+   sponsor line fades in      3.5 – 3.9s (only when sponsors are on)
    fade to the Yard           5.0 – 5.6s */
 
 .scene {
@@ -155,12 +156,44 @@
   }
 }
 
+/* The sponsor line at the bottom. Its box is there from the start, so the
+   fade keeps to the timeline even if the sponsor list arrives a bit late. */
+.sponsor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: fade-in 400ms ease-out 3500ms both;
+}
+
+.sponsorHeading {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-on-dark);
+}
+
+.sponsorName {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--sponsor-gold);
+}
+
 /* People who turn off animations in their system settings get the final picture */
 @media (prefers-reduced-motion: reduce) {
   .wordmark,
   .arrive,
   .bounce,
-  .tagline {
+  .tagline,
+  .sponsor {
     animation: none;
   }
 

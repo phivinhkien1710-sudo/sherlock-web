@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { sponsorsAreOn, type Sponsor } from '../api/sponsors'
 import { Orb } from './Orb'
+import { SponsorLogo } from './SponsorLogo'
 import styles from './SplashScene.module.css'
 
 // Where the orb was on the sign-in page when the officer signed in.
@@ -28,7 +30,13 @@ const FADE_END_MS = 5600
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function SplashScene({ orbFrom }: { orbFrom?: OrbStart }) {
+export function SplashScene({
+  orbFrom,
+  sponsor,
+}: {
+  orbFrom?: OrbStart
+  sponsor?: Sponsor // the first in the list, so a premier one if any
+}) {
   const navigate = useNavigate()
   const [isLeaving, setIsLeaving] = useState(false)
   const flyRef = useRef<HTMLSpanElement>(null)
@@ -111,6 +119,18 @@ export function SplashScene({ orbFrom }: { orbFrom?: OrbStart }) {
           ))}
         </p>
       </div>
+
+      {sponsorsAreOn() && (
+        <div className={styles.sponsor}>
+          {sponsor && (
+            <>
+              <p className={styles.sponsorHeading}>Sponsored by</p>
+              <SponsorLogo sponsor={sponsor} onDark />
+              <p className={styles.sponsorName}>{sponsor.name}</p>
+            </>
+          )}
+        </div>
+      )}
     </div>
   )
 }

@@ -1,13 +1,13 @@
 import { useState, type SubmitEvent } from 'react'
-import { useNavigate } from 'react-router'
 import { signIn } from '../api/auth'
+import { EyeIcon, ShieldIcon } from './Icons'
 import styles from './SignInForm.module.css'
 
-export function SignInForm() {
-  const navigate = useNavigate()
-
+// The page decides what happens after sign-in (it plays the splash).
+export function SignInForm({ onSignedIn }: { onSignedIn: () => void }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [remember, setRemember] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -19,7 +19,7 @@ export function SignInForm() {
 
     try {
       await signIn(email, password)
-      navigate('/splash')
+      onSignedIn()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong.')
       setIsSubmitting(false)
@@ -28,17 +28,23 @@ export function SignInForm() {
 
   return (
     <form className={styles.card} onSubmit={handleSubmit}>
-      <h1 className={styles.title}>Sign in</h1>
+      <div className={styles.header}>
+        <h1 className={styles.title}>Sign in</h1>
+        <p className={styles.subtitle}>
+          One be.me account for every Sherlock app.
+        </p>
+      </div>
 
       <div className={styles.field}>
         <label className={styles.label} htmlFor="email">
-          Email
+          Work email
         </label>
         <input
           className={styles.input}
           id="email"
           type="email"
           autoComplete="username"
+          placeholder="name@agency.gov"
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
@@ -49,15 +55,25 @@ export function SignInForm() {
         <label className={styles.label} htmlFor="password">
           Password
         </label>
-        <input
-          className={styles.input}
-          id="password"
-          type="password"
-          autoComplete="current-password"
-          required
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-        />
+        <div className={styles.passwordBox}>
+          <input
+            className={styles.input}
+            id="password"
+            type={showPassword ? 'text' : 'password'}
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
+          <button
+            className={styles.eye}
+            type="button"
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            <EyeIcon crossed={showPassword} />
+          </button>
+        </div>
       </div>
 
       <div className={styles.row}>
@@ -69,7 +85,7 @@ export function SignInForm() {
           onChange={(event) => setRemember(event.target.checked)}
         />
         <label htmlFor="remember">Remember me</label>
-        <a className={styles.forgot} href="#">
+        <a className={styles.link} href="#">
           Forgot password?
         </a>
       </div>
@@ -85,12 +101,19 @@ export function SignInForm() {
       </button>
 
       <p className={styles.notice}>
-        Restricted system. Authorized use only. Your activity is auditable by
-        your agency. <a href="#">Notice</a>
+        <ShieldIcon />
+        <span>
+          Restricted system. Authorized use only. Your activity is auditable by
+          your agency or organization. <a href="#">Read the notice</a>
+        </span>
       </p>
 
-      <p className={styles.access}>
-        New to Sherlock? <a href="#">Request access</a>
+      <a className={`${styles.link} ${styles.create}`} href="#">
+        Create a free account
+      </a>
+
+      <p className={styles.createdBy}>
+        Created by <span className={styles.studio}>be. studios</span>
       </p>
     </form>
   )

@@ -1,0 +1,180 @@
+/* Rob's timeline (27 Dec 2026), counted from the moment sign-in succeeds:
+   orb flies to the i-dot     0.0 – 0.9s
+   wordmark appears           0.3 – 0.9s
+   3 shrinking bounces        1.0 – 2.0s
+   tagline opens from center  2.2 – 3.1s
+   S I T E turn gold          2.8 – 3.3s
+   fade to the Yard           5.0 – 5.6s */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  transition: opacity 600ms ease;
+}
+
+.leaving {
+  opacity: 0;
+}
+
+/* The wordmark and tagline share one font size, so the tagline
+   can be sized in em to come out as wide as "site". */
+.lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12em;
+  font-size: clamp(96px, 11vw, 160px);
+}
+
+.wordmark {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--text-light);
+  animation: appear 600ms ease-out 300ms both;
+}
+
+/* The dotless "ı" with the orb as its dot */
+.i {
+  position: relative;
+}
+
+.dot {
+  position: absolute;
+  left: 50%;
+  bottom: 1.02em;
+  width: 0.5em;
+  height: 0.5em;
+  transform: translateX(-50%);
+}
+
+.fly,
+.bounce {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Only on /splash opened directly: no sign-in orb to fly in from */
+.arrive {
+  animation: arrive 900ms ease-out both;
+}
+
+.bounce {
+  animation: bounce 1000ms 1000ms both;
+}
+
+.tagline {
+  font-size: 0.108em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--text-on-dark);
+  animation: fade-in 200ms ease 2200ms both;
+}
+
+.initial {
+  animation: turn-gold 500ms ease 2800ms both;
+}
+
+.rest {
+  display: inline-grid;
+  grid-template-columns: 0fr;
+  vertical-align: bottom;
+  animation: open 900ms ease-in-out 2200ms forwards;
+}
+
+.restText {
+  min-width: 0;
+  overflow: hidden;
+  white-space: pre;
+}
+
+@keyframes appear {
+  from {
+    color: transparent;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* Up fast and slowing (ease-out), down speeding up (ease-in),
+   each hop lower than the one before */
+@keyframes bounce {
+  0%,
+  36%,
+  68%,
+  92%,
+  100% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  18% {
+    transform: translateY(-40%);
+    animation-timing-function: ease-in;
+  }
+  52% {
+    transform: translateY(-20%);
+    animation-timing-function: ease-in;
+  }
+  80% {
+    transform: translateY(-8%);
+    animation-timing-function: ease-in;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes turn-gold {
+  from {
+    color: var(--text-on-dark);
+  }
+  to {
+    color: var(--gold);
+  }
+}
+
+@keyframes open {
+  to {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* People who turn off animations in their system settings get the final picture */
+@media (prefers-reduced-motion: reduce) {
+  .wordmark,
+  .arrive,
+  .bounce,
+  .tagline {
+    animation: none;
+  }
+
+  .initial {
+    animation: none;
+    color: var(--gold);
+  }
+
+  .rest {
+    animation: none;
+    grid-template-columns: 1fr;
+  }
+
+  .scene {
+    transition: none;
+  }
+}

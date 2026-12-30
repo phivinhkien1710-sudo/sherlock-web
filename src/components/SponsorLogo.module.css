@@ -1,0 +1,26 @@
+.logo,
+.empty {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+}
+
+.logo {
+  object-fit: contain;
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed #9ea3b0;
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.onDark {
+  width: 44px;
+  height: 44px;
+  border-color: #8a90a0;
+  color: var(--text-on-dark);
+}

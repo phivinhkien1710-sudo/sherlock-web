@@ -1,5 +1,6 @@
 import { useState, type SubmitEvent } from 'react'
 import { signIn } from '../api/auth'
+import { startSession } from '../api/session'
 import { EyeIcon, ShieldIcon } from './Icons'
 import styles from './SignInForm.module.css'
 
@@ -18,12 +19,25 @@ export function SignInForm({ onSignedIn }: { onSignedIn: () => void }) {
     setError(null)
 
     try {
-      await signIn(email, password)
-      onSignedIn()
+      const result = await signIn(email, password)
+
+      if (result.totpRequired) {
+        // No code screen on the web yet (not on the Kit board).
+        setError(
+          "This account needs a sign-in code. That isn't on the web yet.",
+        )
+      } else if (!result.access.allowed) {
+        // Signed in, but not let into Site: show why and stop.
+        setError(result.access.reason)
+      } else {
+        startSession(result)
+        onSignedIn()
+        return
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong.')
-      setIsSubmitting(false)
     }
+    setIsSubmitting(false)
   }
 
   return (

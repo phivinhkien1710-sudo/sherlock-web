@@ -1,4 +1,10 @@
+.layout {
+  display: flex;
+  min-height: 100svh;
+}
+
 .page {
+  flex: 1;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -9,18 +15,28 @@
   background: var(--page-bg);
 }
 
-/* After sign-in: the card and footer fade out (0 – 0.3s), and the orb
+/* The sponsor rail (when sponsors are on) needs room: on narrow screens
+   the card has the whole width instead. */
+@media (max-width: 899px) {
+  .layout > aside {
+    display: none;
+  }
+}
+
+/* After sign-in: the card, footer and rail fade out (0 – 0.3s), and the orb
    hands over to the splash's orb, which flies from this exact spot. */
-.page > * {
+.page > *,
+.layout > aside {
   transition: opacity 300ms ease;
 }
 
-.leaving > * {
+.leaving .page > *,
+.leaving > aside {
   opacity: 0;
   pointer-events: none;
 }
 
-.leaving > .orb {
+.leaving .orb {
   visibility: hidden;
   transition: none;
 }

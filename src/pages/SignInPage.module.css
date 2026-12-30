@@ -6,7 +6,7 @@
   justify-content: center;
   gap: 24px;
   padding: 48px 16px;
-  background: var(--brand-gradient);
+  background: var(--page-bg);
 }
 
 /* Placeholder until Rob sends the real orb file */

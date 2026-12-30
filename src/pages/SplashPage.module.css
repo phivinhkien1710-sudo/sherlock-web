@@ -6,7 +6,7 @@
   justify-content: center;
   gap: 32px;
   padding: 48px 16px;
-  background: var(--brand-gradient);
+  background: var(--page-bg);
   transition: opacity 500ms ease;
 }
 

@@ -4,33 +4,28 @@
   box-sizing: border-box;
 }
 
-/* Design tokens: placeholder values picked by eye from W100.
-   Replace with Rob's real colors and font when they arrive. */
+/* Colors and font from Rob, 27 Dec 2026 */
 :root {
-  --page-bg: #0b1430;
-  --page-bg-glow: #1a2a5c;
-  --card-bg: #f3f2ed;
-  --text: #0f1a3a;
-  --text-muted: #5b6275;
-  --text-on-dark: #8a93ad;
-  --primary: #17224d;
-  --primary-hover: #22306a;
-  --field-bg: #ffffff;
-  --field-border: #d6d6dc;
-  --focus-ring: #4a6cf7;
+  --page-bg: #0e1430;
+  --card-bg: #f7f4ee;
+  --text: #14161a;
+  --text-muted: #4b5261;
+  --primary: #131b3a;
+  --primary-hover: #1e2852;
+  --link: #0b5fce;
+  --text-light: #f2efe8;
+  --text-on-dark: #c9cdd4;
+  --gold: #d4a639;
+  --sponsor-gold: #c9a24e;
   --danger: #b42318;
   --danger-bg: #fdecea;
-  --gold: #c9a24a;
-  --text-light: #f3efe6;
-  --brand-gradient: radial-gradient(
-    circle at 50% 40%,
-    var(--page-bg-glow),
-    var(--page-bg) 70%
-  );
+  --field-bg: #ffffff;
+  --field-border: #d6d6dc;
+  --focus-ring: #0b5fce;
   --radius-card: 24px;
   --radius-field: 10px;
 
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.45;
   color: var(--text);

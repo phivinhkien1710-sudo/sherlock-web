@@ -1,12 +1,10 @@
 import { useState, type SubmitEvent } from 'react'
-import { useNavigate } from 'react-router'
 import { signIn } from '../api/auth'
 import { EyeIcon, ShieldIcon } from './Icons'
 import styles from './SignInForm.module.css'
 
-export function SignInForm() {
-  const navigate = useNavigate()
-
+// The page decides what happens after sign-in (it plays the splash).
+export function SignInForm({ onSignedIn }: { onSignedIn: () => void }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -21,7 +19,7 @@ export function SignInForm() {
 
     try {
       await signIn(email, password)
-      navigate('/splash')
+      onSignedIn()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong.')
       setIsSubmitting(false)
